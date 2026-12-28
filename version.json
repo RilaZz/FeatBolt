@@ -1,10 +1,15 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "page": "https://rilazz.github.io/FeatBolt/",
+  "installateur": {
+    "fichier": "Installer-FeatBolt.exe",
+    "sha256": "f4286c927cf46807c5b5bb3409ff2d988f0d56373be0b8adaa97a8a8870bccba",
+    "taille": 12547127
+  },
   "contenu": {
     "numero": 1,
     "fichier": "contenu-1.zip",
-    "sha256": "894604967ed8ffcbb630d7ff930b825a2fbf27b5246f19d1a4dacc813ed5f5e2",
+    "sha256": "2651308d6ce709b5d7e66bcb82a24f55423bbb1ab8e5d1108666f3ddecba344f",
     "version_minimum": "0.9.6"
   }
 }
