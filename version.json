@@ -1,0 +1,10 @@
+{
+  "version": "0.9.7",
+  "page": "https://rilazz.github.io/FeatBolt/",
+  "contenu": {
+    "numero": 1,
+    "fichier": "contenu-1.zip",
+    "sha256": "dafafbf50452f189fd8be76c5c22709c38a24b8ac9341b9e16397e5da6257605",
+    "version_minimum": "0.9.6"
+  }
+}
