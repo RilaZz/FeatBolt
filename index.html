@@ -22,8 +22,8 @@ header b{font-size:21px;display:flex;gap:10px;align-items:center;margin-right:au
 .vue svg{position:absolute;right:-9%;top:-5%;height:122%;fill:var(--jaune)}
 .h{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-block:28px 72px}
 .vue{position:relative;padding-bottom:36px}.vue img{box-shadow:0 18px 50px #0008}.vue .p{position:absolute;right:-6px;bottom:0;width:33%;}
-.btn{display:inline-block;text-decoration:none;background:var(--jaune);color:var(--nuit);font-weight:750;font-size:19px;padding:14px 26px;border-radius:10px;border:0;font-family:inherit}.btn[disabled]{background:var(--nuit);color:#fff}
-.une small{display:block;margin-top:12px;font-size:15px}
+.btn{display:inline-block;text-decoration:none;background:var(--jaune);color:var(--nuit);font-weight:750;font-size:19px;padding:14px 26px;border-radius:10px;border:0;font-family:inherit}.btn[aria-disabled]{background:var(--nuit);color:#fff;cursor:default}
+.une small:not([hidden]){display:block;margin-top:12px;font-size:15px}
 section{padding-block:76px}
 .d{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}.d h3{margin-top:22px}.g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding-top:0}.d p{color:var(--doux);margin:0}
 .film video{width:100%}.t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:30px}.t p{color:var(--doux);margin:0}
@@ -41,8 +41,8 @@ footer{border-top:1px solid #ffffff2e;padding-block:26px 40px;color:var(--doux);
 <span class="lg" role="group" aria-label="Langue, language"><button id="fr" aria-label="Français">FR</button><button id="en" aria-label="English">EN</button></span></header>
 <div class="l h"><div><h1><span lang="fr">Tous tes feats, sans quitter le jeu</span><span lang="en">All your feats, without leaving the game</span></h1>
 <p><span lang="fr">FeatBolt affiche les 4 777 feats de DC Universe Online dans une fenêtre par-dessus ton jeu. Tu coches, tu choisis tes objectifs, tu vois ce qu'il te reste.</span><span lang="en">FeatBolt shows all 4,777 DC Universe Online feats in a window over your game. Check them off, pick your goals, see what is left.</span></p>
-<a class="btn" id="telecharger" href="Installer-FeatBolt.exe"><span lang="fr">Télécharger pour Windows</span><span lang="en">Download for Windows</span></a>
-<small><span lang="fr">Gratuit. Version 1.3.1, 29 décembre 2026. Windows 10 et 11, 64 bits, 13 Mo.</span><span lang="en">Free. Version 1.3.1, December 29, 2026. Windows 10 and 11, 64-bit, 13 MB.</span></small></div>
+<a class="btn" id="telecharger" aria-disabled="true"><span lang="fr">Bientôt disponible</span><span lang="en">Coming soon</span></a>
+<small id="infos" hidden><span lang="fr">Gratuit. Version 1.3.1, 29 décembre 2026. Windows 10 et 11, 64 bits, 13 Mo.</span><span lang="en">Free. Version 1.3.1, December 29, 2026. Windows 10 and 11, 64-bit, 13 MB.</span></small></div>
 <div class="vue"><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M66 0 8 92h36L30 160 94 60H56z"/></svg><img lang="fr" src="img/accueil-fr.png" width="1046" height="740" alt="Page d'accueil de FeatBolt avec la progression du joueur"><img lang="en" src="img/accueil-en.png" width="1046" height="740" alt="FeatBolt home page with the player's progress"><div class="p"><img lang="fr" src="img/jeu-fr.png" width="358" height="330" alt="Petite fenêtre du mode jeu avec quatre feats restants"><img lang="en" src="img/jeu-en.png" width="358" height="330" alt="Small game mode window with four feats left"></div></div></div></div>
 <section class="l film"><h2><span lang="fr">FeatBolt en une minute</span><span lang="en">FeatBolt in one minute</span></h2><video lang="fr" src="img/demo-fr.mp4" poster="img/affiche-fr.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Démonstration sans son : la progression, la recherche d'un raid, le mode jeu, les confettis d'un raid terminé, les thèmes et le tutoriel"></video><video lang="en" src="img/demo-en.mp4" poster="img/affiche-en.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Silent demo: progress, searching a raid, game mode, confetti for a completed raid, themes and the tutorial"></video>
 <div class="t"><div><h3><span lang="fr">228 raids, alertes et autres contenus</span><span lang="en">228 raids, alerts and other content</span></h3><p><span lang="fr">Cherche un nom, ouvre la fiche, et tous les feats liés sont là avec leurs points.</span><span lang="en">Search a name, open its page, and every related feat is there with its points.</span></p></div>
@@ -63,6 +63,8 @@ footer{border-top:1px solid #ffffff2e;padding-block:26px 40px;color:var(--doux);
 <script>{
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const choisir=l=>{document.documentElement.lang=l;for(const i of ['fr','en'])document.getElementById(i).setAttribute('aria-pressed',i===l);try{localStorage.setItem('langue',l)}catch{}for(const v of document.querySelectorAll('video'))if(v.lang===l&&!calme)v.play().catch(()=>{});else v.pause()};
+fetch('telechargement.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(t.trim().toLowerCase()!=='on')return;
+const a=document.getElementById('telecharger');a.href='Installer-FeatBolt.exe';a.removeAttribute('aria-disabled');a.innerHTML='<span lang="fr">Télécharger pour Windows</span><span lang="en">Download for Windows</span>';document.getElementById('infos').hidden=false}).catch(()=>{});
 for(const i of ['fr','en'])document.getElementById(i).addEventListener('click',()=>choisir(i));
 let l=null;try{l=localStorage.getItem('langue')}catch{}
 choisir(l||(navigator.language.startsWith('fr')?'fr':'en'));
