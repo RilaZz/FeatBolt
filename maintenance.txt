@@ -1,5 +1,5 @@
-off
+on
 # Première ligne : on = app en maintenance chez tous les joueurs, off = app ouverte.
 # Pour ajouter un message, enlève le # devant les lignes du dessous et change le texte.
-# Je répare un souci, retour vers 18 h.
-# en: Fixing an issue, back around 6 pm (Paris time).
+FR: Ouverture de l'application prochainement !
+EN: The app is launching soon!
